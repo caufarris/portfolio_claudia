@@ -1,10 +1,6 @@
 <!DOCTYPE html>
 <html lang="pt-br">
 <head>
-    <!-- Chosen Palette: Tech Deep Petrol & Mint Emerald (Verde Petróleo #062024, Verde Menta #10b981, Cyan Cyber #06b6d4 e Fundo Claro #f4f8f6) -->
-    <!-- Application Structure Plan: Portfólio SPA Executivo Tecnológico e Interativo com seções bem delimitadas (Hero High-Tech, Pilares Estratégicos, Jornada Profissional com Tabs Dinâmicas, Grade de Cases Unificados de TI/IA, Matriz de Habilidades com badges tecnológicas, Formação Acadêmica e Seção de Publicações/Apps de IA). -->
-    <!-- Visualization & Content Choices: Navegação dinâmica via Tabs JS para histórico profissional, alertas Toast para interação com usuário, badges tecnológicos glow, ícones da biblioteca FontAwesome web font. Sem SVG nem Mermaid JS. -->
-    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Claudia Rodrigues Pinto | Portfólio Executivo & Tech</title>
@@ -209,11 +205,12 @@
         }
 
         .hero-subtitle {
-            font-size: 1.15rem;
+            font-size: 1.12rem;
             color: #b8d5d8;
-            max-width: 860px;
+            max-width: 880px;
             margin-bottom: 32px;
             font-weight: 400;
+            line-height: 1.7;
         }
 
         .hero-actions {
@@ -231,7 +228,7 @@
             font-weight: 600;
             font-size: 0.95rem;
             text-decoration: none;
-            transition: all 0.25 ease;
+            transition: all 0.25s ease;
             cursor: pointer;
             border: none;
         }
@@ -268,7 +265,7 @@
 
         .section-header {
             text-align: center;
-            max-width: 760px;
+            max-width: 780px;
             margin: 0 auto 55px;
         }
 
@@ -379,7 +376,7 @@
             display: flex;
             flex-direction: column;
             gap: 10px;
-            max-height: 620px;
+            max-height: 680px;
             overflow-y: auto;
             padding-right: 8px;
         }
@@ -501,8 +498,8 @@
             position: relative;
             padding-left: 30px;
             color: var(--text-dark);
-            font-size: 0.98rem;
-            line-height: 1.6;
+            font-size: 0.97rem;
+            line-height: 1.65;
         }
 
         .journey-bullets li::before {
@@ -582,6 +579,7 @@
             border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
             font-size: 0.9rem;
             color: #065f46;
+            margin-top: auto;
         }
 
         .project-impact-box strong {
@@ -592,7 +590,7 @@
 
         /* Skills Matrix */
         .skills-section {
-            background-color: var(--light-bg);
+            background-color: #ebf2f1;
         }
 
         .skills-grid {
@@ -643,10 +641,46 @@
             color: var(--text-muted);
         }
 
-        /* Education Section */
+        /* Education & Courses Filterable Section */
+        .edu-filter-bar {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 36px;
+        }
+
+        .edu-filter-btn {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            color: var(--text-muted);
+            padding: 9px 18px;
+            border-radius: 30px;
+            font-size: 0.88rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .edu-filter-btn:hover {
+            border-color: var(--mint-bright);
+            color: var(--petrol-dark);
+            background: var(--mint-subtle);
+        }
+
+        .edu-filter-btn.active {
+            background: var(--petrol-dark);
+            color: var(--mint-glow);
+            border-color: var(--petrol-dark);
+            box-shadow: 0 4px 12px rgba(4, 25, 28, 0.15);
+        }
+
         .education-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
             gap: 20px;
         }
 
@@ -658,16 +692,28 @@
             display: flex;
             gap: 16px;
             align-items: flex-start;
-            transition: border-color 0.2s ease;
+            transition: all 0.25s ease;
+            position: relative;
+        }
+
+        .edu-card.hidden-card {
+            display: none;
         }
 
         .edu-card:hover {
-            border-color: rgba(16, 185, 129, 0.4);
+            border-color: rgba(16, 185, 129, 0.45);
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .edu-card.featured-edu {
+            border-left: 4px solid var(--mint-bright);
+            background: linear-gradient(to right, rgba(16, 185, 129, 0.03), #ffffff 25%);
         }
 
         .edu-icon {
-            width: 48px;
-            height: 48px;
+            width: 46px;
+            height: 46px;
             border-radius: var(--radius-sm);
             background: var(--mint-subtle);
             color: var(--petrol-medium);
@@ -675,17 +721,36 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 1.25rem;
+            font-size: 1.2rem;
             flex-shrink: 0;
         }
 
+        .edu-badge {
+            display: inline-block;
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            padding: 2px 8px;
+            border-radius: 12px;
+            margin-bottom: 6px;
+            background: rgba(15, 76, 86, 0.08);
+            color: var(--petrol-medium);
+        }
+
+        .edu-badge.cert {
+            background: rgba(16, 185, 129, 0.14);
+            color: #065f46;
+        }
+
         .edu-info h4 {
-            font-size: 1rem;
+            font-size: 1.02rem;
             margin-bottom: 4px;
+            line-height: 1.35;
         }
 
         .edu-institution {
-            font-size: 0.88rem;
+            font-size: 0.86rem;
             color: var(--petrol-medium);
             font-weight: 600;
             margin-bottom: 6px;
@@ -694,6 +759,7 @@
         .edu-desc {
             font-size: 0.85rem;
             color: var(--text-muted);
+            line-height: 1.5;
         }
 
         /* Resources / Tech Guides */
@@ -871,6 +937,7 @@
                 <li><a href="#jornada">Jornada</a></li>
                 <li><a href="#projetos">Cases de Sucesso</a></li>
                 <li><a href="#habilidades">Habilidades</a></li>
+                <li><a href="#formacao">Formação & Cursos</a></li>
                 <li><a href="#guias">Guias</a></li>
                 <li><a href="#contato" class="btn-contact-header">Contato</a></li>
             </ul>
@@ -886,11 +953,11 @@
                 </div>
                 <div class="hero-content">
                     <span class="hero-title-badge font-code">
-                        <i class="fas fa-terminal"></i> Transformação Ágil | Gestão de Projetos em TI | Liderança Ágil & Servidora
+                        <i class="fas fa-terminal"></i> Gerente de Projetos de TI | Scrum Master (PSM I™) | Gestão Híbrida & Ágil | Liderança Servidora
                     </span>
                     <h1>Claudia Rodrigues Pinto</h1>
                     <p class="hero-subtitle">
-                        Praticante da liderança servidora para empoderar times de alta performance. Desenvolvo iniciativas com foco na experiência do usuário, orientadas por dados e comprometidas com a melhoria contínua e a entrega de valor sustentável.
+                        Condução de projetos de tecnologia e produtos digitais unindo rigor no controle de escopo, prazos e orçamentos a uma liderança leve, servidora e ágil. Facilidade para transitar entre a gestão híbrida (Cascágil/PMBOK) e a execução ágil (Scrum/Kanban/Kaizen), conectando áreas de negócio, Product Ownership e squads técnicos por meio de gestão à vista, métricas de fluxo e comunicação multinível.
                     </p>
                     <div class="hero-actions">
                         <a href="https://www.linkedin.com/in/claudiarodriguespinto/" target="_blank" class="btn btn-primary">
@@ -920,26 +987,26 @@
             <div class="pillars-grid">
                 <div class="pillar-card">
                     <div class="pillar-icon"><i class="fas fa-chart-pie"></i></div>
-                    <h3>Análise Orientada a Valor</h3>
-                    <p>Conversão de dados e métricas operacionais (Azure DevOps/Jira) em inteligência estratégica. Foco em decisões que otimizam resultados, reduzem desperdícios (Lean) e maximizam o ROI do negócio.</p>
+                    <h3>Gestão à Vista, Dados & Kaizen</h3>
+                    <p>Estruturação de painéis visuais e métricas ágeis (Lead Time, Cycle Time, Throughput) no Azure DevOps e Jira. Aplicação contínua de Lean e Kaizen para eliminar gargalos, prever desvios e fundamentar decisões estratégicas.</p>
                 </div>
 
                 <div class="pillar-card">
-                    <div class="pillar-icon"><i class="fas fa-desktop"></i></div>
-                    <h3>Comunicação Executiva</h3>
-                    <p>Síntese de informações altamente complexas em relatórios e painéis de Gestão à Vista direcionados ao C-Level, além da comunicação segmentada, viabilizando decisões ágeis em minutos.</p>
+                    <div class="pillar-icon"><i class="fas fa-layer-group"></i></div>
+                    <h3>Gestão Híbrida & Escopo de Negócio</h3>
+                    <p>Equilíbrio entre entregas incrementais ágeis e marcos regulatórios/orçamentários (PMBOK/Cascágil). Domínio em mapeamento de processos, engenharia de requisitos, Product Backlog Building (PBB) e atuação como PO.</p>
                 </div>
 
                 <div class="pillar-card">
-                    <div class="pillar-icon"><i class="fas fa-users-cog"></i></div>
-                    <h3>Gestão de Stakeholders</h3>
-                    <p>Capacidade de influenciar e conectar partes interessadas com prioridades distintas, construindo um entendimento mútuo entre as áreas. Atuo na convergência de expectativas para que cada entrega atenda às necessidades das partes, sempre orientada pelos objetivos organizacionais.</p>
+                    <div class="pillar-icon"><i class="fas fa-comments"></i></div>
+                    <h3>Comunicação Multinível & Alinhamento</h3>
+                    <p>Mediação ativa e escuta empática conectando o dia a dia das squads técnicas e áreas de negócio até a síntese de Status Reports executivos e matrizes de comunicação para gerência e diretoria.</p>
                 </div>
 
                 <div class="pillar-card">
                     <div class="pillar-icon"><i class="fas fa-user-shield"></i></div>
-                    <h3>Accountability & Autonomia</h3>
-                    <p>Liderança Servidora focada na segurança psicológica dos times, clareza de papéis complementares e total responsabilidade pelo resultado final das recomendações e projetos entregues.</p>
+                    <h3>Liderança Servidora & Ágil</h3>
+                    <p>Construção de ambientes de segurança psicológica, autogestão e accountability. Governança clara de papéis (Matriz RACI) e cultura estruturada de feedback (1:1, SCI, 360° e PDIs) para times de alta performance.</p>
                 </div>
             </div>
         </div>
@@ -951,13 +1018,13 @@
             <div class="section-header">
                 <span class="tag">Histórico Profissional</span>
                 <h2>Jornada de Impacto</h2>
-                <p>Selecione a atuação para explorar os resultados entregues em cada ciclo da carreira.</p>
+                <p>Experiência integrada unindo agilidade, gestão híbrida, métricas de fluxo, mapeamento de escopo, produto (PO) e liderança servidora.</p>
             </div>
 
             <div class="journey-wrapper">
                 <div class="journey-menu">
                     <button class="journey-btn active" onclick="switchJourney('job-db', this)">
-                        <span class="company">DB / PROCERGS (Gov. RS)</span>
+                        <span class="company">DBSERVER · PROCERGS (Gov. RS)</span>
                         <span class="period">Mai/2025 - Atual</span>
                     </button>
 
@@ -972,12 +1039,12 @@
                     </button>
 
                     <button class="journey-btn" onclick="switchJourney('job-qa', this)">
-                        <span class="company">Engenharia de QA & UX</span>
+                        <span class="company">Negócios, QA & Homologações</span>
                         <span class="period">Banco PAN · MOVIDA · C&A · LG (2011 - 2021)</span>
                     </button>
 
                     <button class="journey-btn" onclick="switchJourney('job-financas', this)">
-                        <span class="company">Carreira em Finanças</span>
+                        <span class="company">Controladoria e Finanças</span>
                         <span class="period">1992 - 2007</span>
                     </button>
                 </div>
@@ -985,118 +1052,117 @@
                 <div class="journey-content">
                     <div id="job-db" class="journey-content-pane active">
                         <div class="role-header">
-                            <h3 class="role-title">Gestão de Projetos & Transformação Ágil</h3>
+                            <h3 class="role-title">Gerente de Projetos de TI & Agile Master</h3>
                             <div class="role-meta">
-                                <span><i class="fas fa-building"></i> DB (Alocada na PROCERGS - Governo do RS)</span>
+                                <span><i class="fas fa-building"></i> DBSERVER - Randoncorp (Alocada na PROCERGS - Governo do RS)</span>
                                 <span><i class="fas fa-calendar-alt"></i> Mai/2025 - Atual</span>
                             </div>
                             <div class="tag-cloud">
-                                <span class="tag-item">Azure DevOps</span>
-                                <span class="tag-item">IA Generativa (GurIA)</span>
-                                <span class="tag-item">Cynefin</span>
-                                <span class="tag-item">Modelo Híbrido (Cascágil)</span>
-                                <span class="tag-item">Melhoria Contínua</span>
-                                <span class="tag-item">Business Agility</span>
-                                <span class="tag-item">Governança Pública</span>
+                                <span class="tag-item">Gestão Híbrida (Cascágil)</span>
+                                <span class="tag-item">Gestão à Vista & Métricas</span>
                                 <span class="tag-item">Lean & Kaizen</span>
+                                <span class="tag-item">IA Generativa (GurIA)</span>
+                                <span class="tag-item">Cynefin & Matriz RACI</span>
+                                <span class="tag-item">Liderança Servidora & Ágil</span>
+                                <span class="tag-item">Azure DevOps</span>
                             </div>
                         </div>
                         <ul class="journey-bullets">
-                            <li><strong>Governança de IA Generativa & Lean (GurIA):</strong> Gestão do Projeto de reestruturação arquitetural de +700 serviços digitais do Governo do RS.</li>
-                            <li><strong>Decisão Orientada a Dados:</strong> Conversão de métricas de fluxo (Scrum/Kanban) em decisões executivas estratégicas para portfólios vitais: Saúde (SIGAH), Mobilidade (RENACH) e Fomento (SUF).</li>
-                            <li><strong>Análise de Cenário & Modelo Híbrido (Cascágil):</strong> Aplicação do framework <em>Cynefin</em> para mapeamento de complexidade. Adoção equilibrada de abordagem híbrida (cascágil), integrando flexibilidade e entregas incrementais ao rigor dos processos e marcos formais exigidos pelo cliente público.</li>
-                            <li><strong>Liderança Ágil & Servidora:</strong> Liderança pelo exemplo focada em destravar gargalos institucionais, blindar o time de atritos externos; mentoria e suporte contínuo aos times multidisciplinares, construindo um ambiente de segurança psicológica, colaboração e melhoria contínua.</li>
-                            <li><strong>Expansão Ágil & Referência Institucional:</strong> Condução do processo de implementação ágil e ciclos de melhoria contínua a partir de projeto piloto, que alcançou maturidade e serviu como benchmark e modelo de replicação para outras frentes e projetos da PROCERGS.</li>
-                            <li><strong>Comunicação Executiva & Dashboards:</strong> Criação de painéis de Gestão Visual que sintetizam dados para suporte transparente e rápido às decisões do C-Level.</li>
+                            <li><strong>Gestão Híbrida (Cascágil) & Governança de Escopo:</strong> Condução ponta a ponta de projetos estratégicos de transformação digital para portfólios do Estado (Saúde/SIGAH, Mobilidade/RENACH, Segurança Pública e Fomento/SUF), utilizando o framework <em>Cynefin</em> para equilibrar entregas incrementais ágeis aos marcos formais e regulatórios do setor público, além de estruturar Matriz RACI para sanar ambiguidades de escopo e responsabilidades.</li>
+                            <li><strong>IA Generativa (Projeto GurIA) & Kaizen:</strong> Gestão do projeto de reestruturação arquitetural e integração de mais de 700 serviços digitais à assistente virtual com IA Generativa (GurIA), aplicando Lean Thinking e melhoria contínua (Kaizen) para eliminar gargalos operacionais e acelerar a entrega de valor ao cidadão.</li>
+                            <li><strong>Gestão à Vista & Métricas Ágeis no Azure DevOps:</strong> Estruturação e monitoramento de painéis de Gestão à Vista e indicadores de fluxo (Lead Time, Cycle Time, Throughput), tornando o trabalho visível para squads e lideranças e apoiando a identificação antecipada de desvios e decisões baseadas em dados.</li>
+                            <li><strong>Comunicação Multinível & Mediação:</strong> Condução de rituais de sincronismo com escuta ativa e mediação de conflitos entre squads técnicas, secretarias e áreas de negócio, sintetizando informações técnicas em Status Reports claros para gerência e diretoria.</li>
+                            <li><strong>Liderança Servidora & Maturidade Ágil:</strong> Apoio direto aos times multidisciplinares na remoção de impedimentos e construção de ambiente de segurança psicológica. Condução de projeto piloto ágil que atingiu alta maturidade e tornou-se modelo de replicação interna na PROCERGS.</li>
                         </ul>
                     </div>
 
                     <div id="job-voke" class="journey-content-pane">
                         <div class="role-header">
-                            <h3 class="role-title">Project Delivery Manager | GP & Product Owner</h3>
+                            <h3 class="role-title">Gerente de Projetos de TI / Scrum Master & Product Owner (PO)</h3>
                             <div class="role-meta">
                                 <span><i class="fas fa-building"></i> Voke</span>
                                 <span><i class="fas fa-calendar-alt"></i> Mai/2023 - Abr/2025</span>
                             </div>
                             <div class="tag-cloud">
-                                <span class="tag-item">ServiceNow</span>
-                                <span class="tag-item">RPA</span>
+                                <span class="tag-item">Product Owner (PO) & PBB</span>
+                                <span class="tag-item">Mapeamento de Escopo</span>
+                                <span class="tag-item">Gestão à Vista & Dados</span>
                                 <span class="tag-item">CAPEX / OPEX</span>
-                                <span class="tag-item">Design Thinking</span>
-                                <span class="tag-item">PBB</span>
-                                <span class="tag-item">Feedback SCI</span>
+                                <span class="tag-item">ServiceNow & RPA</span>
+                                <span class="tag-item">Liderança Servidora & SCI</span>
                             </div>
                         </div>
                         <ul class="journey-bullets">
-                            <li><strong>Orçamento & Entregas de TI:</strong> Gestão do roadmap de implantação do ServiceNow e automações complexas (RPA), com rigor no controle orçamentário (CAPEX/OPEX), prazos e mitigação de riscos.</li>
-                            <li><strong>Discovery & Produtos (Design Thinking/PBB):</strong> Condução de processos de Discovery, Product Backlog Building (PBB) e mapeamento de MVPs alinhados aos objetivos de negócio.</li>
-                            <li><strong>Comunicação Estratégica Segmentada:</strong> Matriz de comunicação personalizada para cada perfil de stakeholder — sintetizando reportes operacionais para os times e executivos para a diretoria.</li>
-                            <li><strong>Gestão à Vista & Melhoria Contínua:</strong> Implementação de dashboards para acompanhamento transparente de entregas e otimização de fluxos de trabalho com base em dados.</li>
-                            <li><strong>Liderança Servidora & Pessoas:</strong> Fomento da autogestão técnica, resolução de conflitos e desenvolvimento contínuo através de reuniões 1:1, avaliações 360°, PDIs e metodologia de feedback SCI.</li>
+                            <li><strong>Gestão Híbrida, Orçamento & Escopo:</strong> Planejamento e controle rigoroso de escopo, cronogramas, custos (CAPEX/OPEX) e riscos na implantação do ServiceNow e automações RPA, garantindo previsibilidade e adequação ao SLA de 96% acordado com clientes.</li>
+                            <li><strong>Atuação como PO, Discovery & Mapeamento de Escopo:</strong> Condução de workshops de Discovery, Design Thinking, Product Backlog Building (PBB) e fatiamento de MVPs — incluindo a entrega incremental do sistema de avaliação de desempenho para mais de 800 colaboradores, gerando redução superior a 90% no tempo de ciclo corporativo.</li>
+                            <li><strong>Gestão à Vista, Dados & Kaizen:</strong> Uso de quadros visuais e acompanhamento contínuo de indicadores de entrega para alinhar prioridades de backlog, otimizar fluxos de trabalho (Kaizen) e embasar decisões orientadas a dados.</li>
+                            <li><strong>Comunicação Segmentada & Convergência:</strong> Criação de matriz de comunicação adaptada a cada stakeholder — conduzindo rituais diários com times técnicos e áreas de negócio, conectando partes interessadas com prioridades distintas e reportando status consolidados para a diretoria.</li>
+                            <li><strong>Liderança Servidora & Cultura de Feedback:</strong> Fomento à autogestão dos times, resolução de conflitos (Matriz RACI) e desenvolvimento contínuo por meio de reuniões 1:1, avaliações 360°, PDIs, Management 3.0 e feedback estruturado (SCI).</li>
                         </ul>
                     </div>
 
                     <div id="job-tegra" class="journey-content-pane">
                         <div class="role-header">
-                            <h3 class="role-title">Project Delivery Manager - Consultora</h3>
+                            <h3 class="role-title">Project Delivery Manager / Scrum Master - Consultora</h3>
                             <div class="role-meta">
                                 <span><i class="fas fa-building"></i> Tegra Soluções Digitais</span>
                                 <span><i class="fas fa-calendar-alt"></i> Mai/2019 - Out/2023</span>
                             </div>
                             <div class="tag-cloud">
-                                <span class="tag-item">Gestão de Múltiplos Projetos</span>
-                                <span class="tag-item">Alocação de Times</span>
-                                <span class="tag-item">Maturidade Ágil</span>
-                                <span class="tag-item">Previsibilidade</span>
+                                <span class="tag-item">Portfólio de Projetos</span>
+                                <span class="tag-item">Agilidade & Scrum</span>
+                                <span class="tag-item">Design Thinking</span>
+                                <span class="tag-item">Kaizen & Previsibilidade</span>
+                                <span class="tag-item">Comunicação & Clientes</span>
                             </div>
                         </div>
                         <ul class="journey-bullets">
-                            <li><strong>Gestão Operacional Simultânea:</strong> Liderança do portfólio de múltiplos projetos concorrentes, garantindo alocação eficiente de recursos e previsibilidade de capacidade.</li>
-                            <li><strong>Elevação de Maturidade Ágil:</strong> Facilitação de cerimônias e suporte aos times técnicos, resultando no aumento da qualidade sistêmica e cumprimento rigoroso de SLAs.</li>
-                            <li><strong>Satisfação de Clientes & Feedbacks:</strong> Gestão direta do relacionamento com partes interessadas para coleta de feedback contínuo sobre o desempenho dos times alocados.</li>
+                            <li><strong>Gestão de Múltiplos Projetos & Capacidade:</strong> Acompanhamento simultâneo de portfólio de projetos de TI, gerindo alocação de equipes multidisciplinares, capacidade produtiva, custos, prazos e qualidade das entregas.</li>
+                            <li><strong>Facilitação Ágil, Escopo & Entrega de Valor:</strong> Facilitação de cerimônias Scrum e sessões de Design Thinking para definição de escopo e alinhamento de expectativas — destacando-se a entrega em 5 meses de sistema de gestão de consultores e ponto.</li>
+                            <li><strong>Comunicação Transparente & Melhoria Contínua:</strong> Promoção de ciclos curtos de inspeção e adaptação (Kaizen), mantendo comunicação transparente de status, negociação de ajustes de escopo e coleta contínua de satisfação junto aos clientes e áreas de negócio.</li>
                         </ul>
                     </div>
 
                     <div id="job-qa" class="journey-content-pane">
                         <div class="role-header">
-                            <h3 class="role-title">Engenharia de Qualidade de Software, UX & Homologações</h3>
+                            <h3 class="role-title">Análise de Negócios, Requisitos, Qualidade (QA) & Homologações</h3>
                             <div class="role-meta">
                                 <span><i class="fas fa-building"></i> Banco PAN · MOVIDA · C&A Brasil · LG Electronics</span>
                                 <span><i class="fas fa-calendar-alt"></i> Jul/2011 - Mai/2021</span>
                             </div>
                             <div class="tag-cloud">
-                                <span class="tag-item">Experiência do Usuário (UX)</span>
+                                <span class="tag-item">Mapeamento de Processos & Escopo</span>
+                                <span class="tag-item">Backlog & Histórias de Usuário</span>
+                                <span class="tag-item">Critérios de Aceite (DoD/DoR)</span>
                                 <span class="tag-item">Homologações E2E</span>
-                                <span class="tag-item">Critérios de Aceite & DoD/DoR</span>
-                                <span class="tag-item">Automação de Testes</span>
-                                <span class="tag-item">Sistemas Financeiros</span>
-                                <span class="tag-item">Varejo (B2C) & Supply Chain</span>
-                                <span class="tag-item">Telecomunicações</span>
+                                <span class="tag-item">Liderança de Equipes</span>
+                                <span class="tag-item">Comunicação Executiva</span>
                             </div>
                         </div>
                         <ul class="journey-bullets">
-                            <li><strong>Banco PAN (Mai/2019 - Mai/2021):</strong> Liderança na garantia da qualidade e automação de testes em fluxos críticos de comissionamento e chargeback. Suporte à priorização de backlog de produto, mapeamento de processos/requisitos, homologações com áreas de negócio e facilitação de cerimônias ágeis com comunicação estratégica.</li>
-                            <li><strong>MOVIDA (Fev/2019 - Mai/2019):</strong> Mapeamento de processos, requisitos de negócio e homologações. Escrita de histórias de usuário com critérios de aceite. Definição de estratégias de teste, automação e qualidade centradas no usuário. Suporte na gestão e priorização de backlog de produtos. Comunicação estratégica.</li>
-							<li><strong>C&A Brasil (Ago/2018 - Fev/2019):</strong> Garantia de qualidade e automação em sistemas B2C e processos internos E2E (da entrada de tecidos/acessórios, modelagem e costura até a distribuição em lojas). Escrita de histórias de usuário com critérios de aceite, alinhamento de DoD/DoR e homologação direta junto aos stakeholders.</li>
-                            <li><strong>LG Electronics (Jul/2011 - Jul/2018):</strong> Liderança de equipe em garantia de qualidade de software para dispositivos móveis e telecomunicações (2G/3G/4G/VoLTE/ViLTE/VoWiFi). Mapeamento de processos, homologações técnicas com grandes operadoras (VIVO, CLARO, TIM), viagens internacionais para testes de campo e reporte executivo à Matriz na Coreia do Sul.</li>
+                            <li><strong>Banco PAN (Mai/2019 - Mai/2021):</strong> Atuação em ambiente financeiro regulado na automação e garantia da qualidade de fluxos críticos (substituição de controles manuais por sistema integrado de comissionamento e chargeback), apoiando a priorização de backlog, engenharia de requisitos, facilitação ágil e homologação com áreas de negócio.</li>
+                            <li><strong>MOVIDA (Fev/2019 - Mai/2019):</strong> Mapeamento de processos e escopo de negócio, escrita de histórias de usuário com critérios de aceite claros, apoio à priorização de backlog de produto e homologação centrada na experiência do usuário (UX).</li>
+                            <li><strong>C&A Brasil (Ago/2018 - Fev/2019):</strong> Garantia da qualidade em sistemas B2C e fluxos ponta a ponta da cadeia têxtil e logística (da matéria-prima à distribuição nas lojas), alinhamento de DoD/DoR e homologação direta com stakeholders de negócio.</li>
+                            <li><strong>LG Electronics (Jul/2011 - Jul/2018):</strong> Liderança de equipe de qualidade de software mobile e telecomunicações (2G/3G/4G/VoLTE), mapeamento de processos e homologações técnicas com operadoras (Vivo, Claro, TIM) com 100% de taxa de aceite técnico, testes de campo internacionais e reporte executivo à matriz na Coreia do Sul.</li>
                         </ul>
                     </div>
 
                     <div id="job-financas" class="journey-content-pane">
                         <div class="role-header">
-                            <h3 class="role-title">Carreira em Controladoria e Finanças</h3>
+                            <h3 class="role-title">Controladoria, Orçamento e Finanças</h3>
                             <div class="role-meta">
                                 <span><i class="fas fa-building"></i> Setor Hoteleiro e Corporativo</span>
                                 <span><i class="fas fa-calendar-alt"></i> 1992 - 2007</span>
                             </div>
                             <div class="tag-cloud">
-                                <span class="tag-item">Budget & Forecast</span>
-                                <span class="tag-item">Redução de Inadimplência</span>
+                                <span class="tag-item">Orçado x Realizado</span>
+                                <span class="tag-item">Gestão de Custos</span>
                                 <span class="tag-item">Auditoria Contábil</span>
+                                <span class="tag-item">Fluxo de Caixa</span>
                             </div>
                         </div>
                         <ul class="journey-bullets">
-                            <li><strong>Gestão Orçamentária & Resultados:</strong> Controle rigoroso de orçamento (Orçado x Realizado), resultando na redução de 50% na inadimplência e melhoria substancial do fluxo de caixa.</li>
+                            <li><strong>Rigor Financeiro & Controle Orçamentário:</strong> Base sólida em controle orçamentário (Orçado x Realizado), auditoria contábil e gestão de fluxo de caixa (alcançando redução de 50% na inadimplência), trazendo visão analítica e rigor financeiro aplicados hoje à gestão de custos e viabilidade de projetos de TI.</li>
                         </ul>
                     </div>
                 </div>
@@ -1110,23 +1176,23 @@
             <div class="section-header">
                 <span class="tag">Portfólio de Projetos</span>
                 <h2>Cases de Sucesso</h2>
-                <p>Implementações estratégicas que geraram eficiência operacional, viabilização de receitas e governança sustentável.</p>
+                <p>Implementações estratégicas que geraram eficiência operacional, previsibilidade de entrega e governança sustentável.</p>
             </div>
 
             <div class="projects-grid">
                 <!-- Case PROCERGS Unificado -->
                 <div class="project-card">
                     <div class="project-header-bar">
-                        <span class="project-client">DB · PROCERGS (Governo do RS)</span>
-                        <h3 class="project-title">Inovação em IA Generativa (GurIA) & Governança Ágil de Portfólios</h3>
+                        <span class="project-client">DBSERVER · PROCERGS (Governo do RS)</span>
+                        <h3 class="project-title">IA Generativa (GurIA) & Governança Híbrida de Portfólios</h3>
                     </div>
                     <div class="project-body">
                         <p class="project-desc">
-                            Liderança estratégica na reestruturação arquitetural de mais de 700 serviços digitais integrados à assistente virtual com IA Generativa (GurIA), articulando frentes transversais entre squads e lideranças executivas. Governança ponta a ponta no Azure DevOps com modelo híbrido (Cascágil), convertendo métricas de fluxo em inteligência decisória para portfólios vitais do Estado (Saúde, Mobilidade e Fomento), fortalecendo a segurança psicológica e a cultura de melhoria contínua.
+                            Liderança estratégica na reestruturação arquitetural de mais de 700 serviços digitais integrados à assistente virtual com IA Generativa (GurIA), articulando frentes transversais entre squads, secretarias e lideranças executivas. Governança ponta a ponta no Azure DevOps com modelo híbrido (Cascágil) e Matriz RACI, convertendo métricas de fluxo em inteligência decisória para portfólios vitais do Estado (Saúde, Mobilidade, Segurança Pública e Fomento).
                         </p>
                         <div class="project-impact-box">
                             <strong>Impacto Entregue:</strong>
-                            Eliminação de desperdícios Lean, aceleração nas entregas de valor ao cidadão e consolidação de painéis de Gestão à Vista para suporte ágil ao C-Level, servindo como benchmark e modelo de maturidade replicável em outros órgãos públicos.
+                            Eliminação de gargalos (Lean/Kaizen), aceleração nas entregas de valor ao cidadão e consolidação de painéis de Gestão à Vista para suporte ágil à diretoria, servindo como modelo de maturidade replicável internamente.
                         </div>
                     </div>
                 </div>
@@ -1135,15 +1201,15 @@
                 <div class="project-card">
                     <div class="project-header-bar">
                         <span class="project-client">Voke</span>
-                        <h3 class="project-title">Sistema de Análise de Desempenho (DHO), ServiceNow & RPAs</h3>
+                        <h3 class="project-title">Sistema de Avaliação de Desempenho (DHO), ServiceNow & RPAs</h3>
                     </div>
                     <div class="project-body">
                         <p class="project-desc">
-                            Liderança do roadmap de automações no atendimento de TI (ServiceNow e RPA) e implementação do sistema de análise de desempenho corporativo. Projeto executado em tempo recorde por meio de entregas incrementais (MVPs), com cronograma estruturado para disponibilizar as avaliações conforme a necessidade estratégica do negócio.
+                            Atuação combinada como GP, Scrum Master e PO na implantação do ServiceNow, automações RPA e desenvolvimento incremental do sistema de avaliação de desempenho para mais de 800 colaboradores. Condução de discovery, mapeamento de escopo (PBB/Design Thinking) e fatiamento de MVPs alinhados às prioridades estratégicas do negócio.
                         </p>
                         <div class="project-impact-box">
                             <strong>Impacto Entregue:</strong>
-                            Ganho superior a 90% na eficiência de tempo para realização das avaliações corporativas e readequação de prazos de atendimento de TI em conformidade com SLA de 96% acordado com clientes.
+                            Redução superior a 90% no tempo de ciclo das avaliações corporativas e adequação rigorosa de prazos e orçamentos (CAPEX/OPEX) ao SLA de 96% acordado com clientes.
                         </div>
                     </div>
                 </div>
@@ -1156,11 +1222,11 @@
                     </div>
                     <div class="project-body">
                         <p class="project-desc">
-                            Gestão técnica e liderança de testes e homologações de dispositivos móveis junto às principais operadoras de telecomunicações do país (Vivo, Claro, TIM). Condução de testes de campo, validação rigorosa de protocolos de rede e interlocução direta com áreas de negócio e engenharia global (Coreia do Sul).
+                            Gestão técnica e liderança de equipe de testes e homologações de dispositivos móveis junto às principais operadoras de telecomunicações do país (Vivo, Claro, TIM). Condução de testes de campo internacionais, validação de protocolos de rede e reporte executivo direto à matriz na Coreia do Sul.
                         </p>
                         <div class="project-impact-box">
                             <strong>Impacto Entregue:</strong>
-                            Taxa de 100% de aceite técnico nos ciclos de homologação com as operadoras, viabilizando o lançamento sem atrasos e assegurando a comercialização em larga escala de lotes de múltiplos modelos para as operadoras de telefonia (Vivo, Claro).
+                            Taxa de 100% de aceite técnico nos ciclos de homologação com as operadoras, viabilizando o lançamento sem atrasos e assegurando a comercialização em larga escala de múltiplos modelos.
                         </div>
                     </div>
                 </div>
@@ -1173,11 +1239,11 @@
                     </div>
                     <div class="project-body">
                         <p class="project-desc">
-                            Garantia da qualidade e otimização dos fluxos de trabalho nos sistemas da cadeia têxtil e logística — integrando ponta a ponta desde a entrada de matérias-primas e modelagem até o abastecimento das lojas. Escrita ágil de histórias com critérios de aceite bem definidos e validação contínua com stakeholders de negócio.
+                            Garantia da qualidade e mapeamento de fluxos de trabalho nos sistemas B2C e da cadeia têxtil e logística — integrando ponta a ponta desde a entrada de matérias-primas e modelagem até o abastecimento das lojas. Escrita ágil de histórias com critérios de aceite (DoD/DoR) e validação contínua com stakeholders de negócio.
                         </p>
                         <div class="project-impact-box">
                             <strong>Impacto Entregue:</strong>
-                            Expressivo ganho de agilidade e aumento da produtividade no fluxo de trabalho com o sistema, assegurando melhor controle de estoque, eficiência logística e redução de gargalos na distribuição para o varejo.
+                            Expressivo ganho de agilidade e aumento da produtividade operacional, assegurando melhor controle de estoque, eficiência logística e redução de gargalos na distribuição para o varejo.
                         </div>
                     </div>
                 </div>
@@ -1186,15 +1252,15 @@
                 <div class="project-card">
                     <div class="project-header-bar">
                         <span class="project-client">Banco PAN</span>
-                        <h3 class="project-title">Automação de Comissionamentos Financeiros</h3>
+                        <h3 class="project-title">Automação de Comissionamentos Financeiros & Chargeback</h3>
                     </div>
                     <div class="project-body">
                         <p class="project-desc">
-                            Substituição de rotinas de planilhas manuais por um sistema integrado de cálculo e liquidação de comissionamentos e chargeback de parceiros do banco, com forte alinhamento entre áreas de negócio e TI.
+                            Substituição de controles manuais em planilhas por um sistema integrado de cálculo e liquidação de comissionamentos e chargeback de parceiros em ambiente financeiro regulado, apoiando a priorização de backlog, engenharia de requisitos e homologação com áreas de negócio.
                         </p>
                         <div class="project-impact-box">
                             <strong>Impacto Entregue:</strong>
-                            Mitigação total do risco de perda de dados e inconsistências manuais, aumentando a transparência fiscal e a agilidade nas rotinas financeiras de liquidação.
+                            Mitigação total do risco de perda de dados e inconsistências manuais, aumentando a rastreabilidade, segurança e agilidade nas rotinas financeiras de liquidação.
                         </div>
                     </div>
                 </div>
@@ -1202,16 +1268,16 @@
                 <!-- Case Tegra -->
                 <div class="project-card">
                     <div class="project-header-bar">
-                        <span class="project-client">Tegra</span>
+                        <span class="project-client">Tegra Soluções Digitais</span>
                         <h3 class="project-title">Sistema de Gestão de Consultores e Ponto</h3>
                     </div>
                     <div class="project-body">
                         <p class="project-desc">
-                            Implementação do sistema de controle de ponto e gestão administrativa de consultores com facilitação Scrum e aplicação de Design Thinking para alinhamento das necessidades dos usuários.
+                            Implementação de sistema de controle de ponto e gestão administrativa de consultores com facilitação Scrum e aplicação de Design Thinking para mapeamento de escopo e alinhamento contínuo das necessidades entre áreas de negócio e clientes.
                         </p>
                         <div class="project-impact-box">
                             <strong>Impacto Entregue:</strong>
-                            Entrega bem-sucedida em 5 meses com ciclos curtos de inspeção e adaptação contínuas, otimizando rotinas de faturamento e governança de RH.
+                            Entrega bem-sucedida em 5 meses com ciclos curtos de inspeção e adaptação (Kaizen), otimizando rotinas de faturamento e governança operacional.
                         </div>
                     </div>
                 </div>
@@ -1224,61 +1290,61 @@
         <div class="container">
             <div class="section-header">
                 <span class="tag">Conhecimentos Técnicos & Gestão</span>
-                <h2>Habilidades e Ferramentas</h2>
-                <p>Domínio técnico e metodológico aplicado à resolução de problemas complexos.</p>
+                <h2>Habilidades e Competências Chave</h2>
+                <p>Domínio técnico, metodológico e humano aplicado à resolução de problemas complexos.</p>
             </div>
 
             <div class="skills-grid">
                 <div class="skill-box">
-                    <h3><i class="fas fa-sitemap"></i> Agilidade & Delivery Executivo</h3>
+                    <h3><i class="fas fa-sitemap"></i> Gestão Híbrida, Agilidade & Fluxo</h3>
                     <ul class="skill-list">
                         <li class="skill-list-item">
                             <strong>Metodologias e Frameworks</strong>
-                            <span>Scrum, Kanban, Cascágil (Híbrido), Cynefin, SAFe, Lean Thinking.</span>
+                            <span>Scrum, Kanban, Nexus, Gestão Híbrida (Cascágil/PMBOK), Cynefin, Lean Thinking e Kaizen.</span>
                         </li>
                         <li class="skill-list-item">
-                            <strong>Métricas de Fluxo Ágil</strong>
-                            <span>Lead Time, Cycle Time, Throughput, CFD, Previsibilidade baseada em dados.</span>
+                            <strong>Gestão à Vista & Métricas Ágeis</strong>
+                            <span>Lead Time, Cycle Time, Throughput, CFD, saúde e previsibilidade de entrega baseada em dados.</span>
                         </li>
                         <li class="skill-list-item">
-                            <strong>Certificação</strong>
-                            <span>PSM I (Professional Scrum Master - Scrum.org).</span>
-                        </li>
-                    </ul>
-                </div>
-
-                <div class="skill-box">
-                    <h3><i class="fas fa-bullseye"></i> Estratégia, Produto & Governança</h3>
-                    <ul class="skill-list">
-                        <li class="skill-list-item">
-                            <strong>Concepção, Qualidade & UX</strong>
-                            <span>Design Thinking, Lean Inception, PBB, Critérios de Aceite, DoD/DoR, Homologações E2E.</span>
-                        </li>
-                        <li class="skill-list-item">
-                            <strong>Governança de Projetos</strong>
-                            <span>Gestão de Riscos, Custos (CAPEX/OPEX), Prazos, Matriz RACI, SWOT, 5W2H.</span>
-                        </li>
-                        <li class="skill-list-item">
-                            <strong>Liderança de Pessoas</strong>
-                            <span>Liderança Servidora, Management 3.0, Feedback SCI, Avaliação 360°, PDIs.</span>
+                            <strong>Governança & Controle</strong>
+                            <span>Escopo, Cronograma, Custos/Orçamento (CAPEX/OPEX), Riscos, Dependências e Matriz RACI.</span>
                         </li>
                     </ul>
                 </div>
 
                 <div class="skill-box">
-                    <h3><i class="fas fa-laptop-code"></i> Ecossistema Tecnológico & Ferramentas</h3>
+                    <h3><i class="fas fa-bullseye"></i> Produto, Negócios & Liderança</h3>
                     <ul class="skill-list">
                         <li class="skill-list-item">
-                            <strong>Ferramentas de Gestão Visual de Projetos</strong>
-                            <span>Azure DevOps, Jira Software, Miro, ServiceNow, Monday, Asana e Microsoft Project.</span>
+                            <strong>Product Ownership & Escopo</strong>
+                            <span>Product Discovery, Design Thinking, Lean Inception, Product Backlog Building (PBB), BPMN, UML e DoD/DoR.</span>
                         </li>
                         <li class="skill-list-item">
-                            <strong>Modelagem & Dados</strong>
-                            <span>SQL, Diagramas UML e BPMN, Automação RPA, IA Generativa aplicada à produtividade.</span>
+                            <strong>Liderança Servidora & Pessoas</strong>
+                            <span>Segurança Psicológica, Management 3.0, Cultura de Feedbacks (1:1, SCI, 360°, PDIs) e Liderança Positiva.</span>
                         </li>
                         <li class="skill-list-item">
-                            <strong>Engenharia de Software</strong>
-                            <span>Qualidade de Software (CTFL-ISTQB), Arquitetura Web/Mobile, ITIL, COBIT.</span>
+                            <strong>Comunicação & Negociação</strong>
+                            <span>Comunicação Multinível, Escuta Ativa, Mediação de Conflitos, Status Report Executivo e Gestão de Stakeholders.</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="skill-box">
+                    <h3><i class="fas fa-laptop-code"></i> Ecossistema Tecnológico, Dados & IA</h3>
+                    <ul class="skill-list">
+                        <li class="skill-list-item">
+                            <strong>Plataformas de Gestão & Fluxo</strong>
+                            <span>Azure DevOps, Jira, ServiceNow, Microsoft Project, Monday, Asana e Miro.</span>
+                        </li>
+                        <li class="skill-list-item">
+                            <strong>Dados, BI & Inteligência Artificial</strong>
+                            <span>IA Generativa aplicada à produtividade e produtos, Power BI, SQL e Automação RPA.</span>
+                        </li>
+                        <li class="skill-list-item">
+                            <strong>Engenharia & Qualidade de Software</strong>
+                            <span>Garantia de Qualidade (CTFL-ISTQB), Engenharia de Requisitos, Homologações E2E, ITIL e COBIT.</span>
                         </li>
                     </ul>
                 </div>
@@ -1286,100 +1352,193 @@
         </div>
     </section>
 
-    <!-- Formação e Certificações -->
-    <section class="section-padding">
+    <!-- Formação, Certificações e Cursos Relevantes -->
+    <section id="formacao" class="section-padding">
         <div class="container">
             <div class="section-header">
-                <span class="tag">Formação Contínua</span>
-                <h2>Formação Acadêmica e Certificações</h2>
-                <p>Especializações acadêmicas e certificações de reconhecimento no mercado.</p>
+                <span class="tag">Qualificação & Educação Executiva</span>
+                <h2>Formação Acadêmica, Certificações e Cursos</h2>
+                <p>Base acadêmica sólida, certificações internacionais e especializações focadas em negócios, agilidade, métricas, liderança e IA.</p>
+            </div>
+
+            <!-- Filtros Interativos -->
+            <div class="edu-filter-bar" role="tablist" aria-label="Filtrar formação e cursos">
+                <button class="edu-filter-btn active" onclick="filterCourses('all', this)">
+                    <i class="fas fa-th-large"></i> Destaques Principais
+                </button>
+                <button class="edu-filter-btn" onclick="filterCourses('academico', this)">
+                    <i class="fas fa-graduation-cap"></i> Formação & Certificações
+                </button>
+                <button class="edu-filter-btn" onclick="filterCourses('negocios', this)">
+                    <i class="fas fa-project-diagram"></i> Negócios, Escopo & Processos
+                </button>
+                <button class="edu-filter-btn" onclick="filterCourses('agilidade', this)">
+                    <i class="fas fa-sync-alt"></i> Business Agility & Métricas Ágeis
+                </button>
+                <button class="edu-filter-btn" onclick="filterCourses('lideranca', this)">
+                    <i class="fas fa-users"></i> Liderança & Comunicação
+                </button>
+                <button class="edu-filter-btn" onclick="filterCourses('dados-ia', this)">
+                    <i class="fas fa-robot"></i> Dados, BI & IA
+                </button>
             </div>
 
             <div class="education-grid">
-                <div class="edu-card">
+                <!-- FORMAÇÃO ACADÊMICA -->
+                <div class="edu-card featured-edu" data-category="academico">
                     <div class="edu-icon"><i class="fas fa-graduation-cap"></i></div>
                     <div class="edu-info">
+                        <span class="edu-badge">Pós-Graduação / MBA</span>
                         <h4>MBA em Gestão de Projetos e Metodologias Ágeis</h4>
-                        <div class="edu-institution">PUC RS | Concluído em Abr/2026</div>
-                        <p class="edu-desc">Liderança de equipes de alta performance, geração de resultados em ambientes corporativos complexos e dinâmicos.</p>
+                        <div class="edu-institution">PUCRS | Concluído em 2026</div>
+                        <p class="edu-desc">Com TCC focado em Liderança. Gestão híbrida, liderança de equipes de alta performance e geração de resultados em ambientes complexos.</p>
                     </div>
                 </div>
 
-                <div class="edu-card">
+                <div class="edu-card featured-edu" data-category="academico">
                     <div class="edu-icon"><i class="fas fa-code"></i></div>
                     <div class="edu-info">
+                        <span class="edu-badge">Pós-Graduação</span>
                         <h4>Pós-Graduação em Engenharia de Software</h4>
-                        <div class="edu-institution">PUC MG | Concluído em 2022</div>
-                        <p class="edu-desc">Arquitetura de Software, Qualidade de Código, DevOps e Gestão de TI.</p>
+                        <div class="edu-institution">PUC Minas | Concluído em 2022</div>
+                        <p class="edu-desc">Arquitetura de Software, Banco de Dados SQL, Modelagem Conceitual com UML, Qualidade de Software e DevOps.</p>
                     </div>
                 </div>
 
-                <div class="edu-card">
+                <div class="edu-card featured-edu" data-category="academico">
                     <div class="edu-icon"><i class="fas fa-university"></i></div>
                     <div class="edu-info">
+                        <span class="edu-badge">Graduação</span>
                         <h4>Graduação em Gestão da Tecnologia da Informação</h4>
                         <div class="edu-institution">SENAC | Concluído em 2017</div>
-                        <p class="edu-desc">Ênfase em Governança de TI, COBIT, CMMI e ITIL.</p>
+                        <p class="edu-desc">Ênfase em Governança de TI, alinhamento estratégico entre tecnologia e negócios, COBIT, CMMI e ITIL.</p>
                     </div>
                 </div>
 
-                <div class="edu-card">
+                <!-- CERTIFICAÇÕES -->
+                <div class="edu-card featured-edu" data-category="academico agilidade">
                     <div class="edu-icon"><i class="fas fa-award"></i></div>
                     <div class="edu-info">
-                        <h4>PSM I - Professional Scrum Master</h4>
+                        <span class="edu-badge cert">Certificação Internacional</span>
+                        <h4>Professional Scrum Master™ I (PSM I)</h4>
                         <div class="edu-institution">Scrum.org | 2025</div>
-                        <p class="edu-desc">Certificação internacional em facilitação e aplicação do Scrum.</p>
+                        <p class="edu-desc">Certificação oficial que atesta domínio avançado do framework Scrum, facilitação ágil e empirismo na entrega de produtos.</p>
                     </div>
                 </div>
 
-                <div class="edu-card">
-                    <div class="edu-icon"><i class="fas fa-lightbulb"></i></div>
-                    <div class="edu-info">
-                        <h4>Leadership Communication & Design Thinking</h4>
-                        <div class="edu-institution">FIAP | 2023</div>
-                        <p class="edu-desc">Comunicação de liderança e metodologias centradas no usuário.</p>
-                    </div>
-                </div>
-				<div class="edu-card">
-                    <div class="edu-icon"><i class="fas fa-lightbulb"></i></div>
-                    <div class="edu-info">
-                        <h4>Liderança Positiva</h4>
-                        <div class="edu-institution">PUCRS | 2026</div>
-                        <p class="edu-desc">Psicologia Organizacional Positiva, Autêntica e Positiva, abordando o modelo HERO (Healthy & Resilient Organizations).</p>
-                    </div>
-                </div>
-				<div class="edu-card">
-                    <div class="edu-icon"><i class="fas fa-lightbulb"></i></div>
-                    <div class="edu-info">
-                        <h4>Saúde, Bem Estar e Engajamento no Trabalho</h4>
-                        <div class="edu-institution">PUCRS | 2026</div>
-                        <p class="edu-desc">Entendimento e análise crítica sobre a saúde do trabalhador e sua relação com o engajamento no trabalho.</p>
-                    </div>
-                </div>
-                <div class="edu-card">
-                    <div class="edu-icon"><i class="fas fa-globe"></i></div>
-                    <div class="edu-info">
-                        <h4>Business Agility</h4>
-                        <div class="edu-institution">PMI Linkedin - Cursos | 2021-2024</div>
-                        <p class="edu-desc">Transformação ágil e digital nas organizações. Foco no cliente, Cultura e Pessoas, Liderança Adaptativa e Operações e Governança.</p>
-                    </div>
-                </div>
-				<div class="edu-card">
-                    <div class="edu-icon"><i class="fas fa-globe"></i></div>
-                    <div class="edu-info">
-                        <h4>Gestão Ágil no Trabalho - Dados, Métricas e Equipes Ágeis</h4>
-                        <div class="edu-institution">PMI Linkedin - Cursos | 2021-2024</div>
-                        <p class="edu-desc">Formando equipes ágeis e análise de entregas de valor e fluxo de trabalho com métricas ágeis.</p>
-                    </div>
-                </div>
-				
-                <div class="edu-card">
+                <div class="edu-card featured-edu" data-category="academico negocios">
                     <div class="edu-icon"><i class="fas fa-certificate"></i></div>
                     <div class="edu-info">
-                        <h4>CTFL-ISTQB - Qualidade de Software</h4>
-                        <div class="edu-institution">BSTQB | 2013</div>
-                        <p class="edu-desc">Certificação da Engenharia de Testes de Software.</p>
+                        <span class="edu-badge cert">Certificação Internacional</span>
+                        <h4>CTFL - Certified Tester Foundation Level</h4>
+                        <div class="edu-institution">ISTQB / BSTQB</div>
+                        <p class="edu-desc">Certificação internacional em engenharia de qualidade de software, validação de requisitos e critérios de aceite.</p>
                     </div>
+                </div>
+
+                <!-- NEGÓCIOS, ESCOPO, PROCESSOS E PO -->
+                <div class="edu-card" data-category="negocios">
+                    <div class="edu-icon"><i class="fas fa-compass"></i></div>
+                    <div class="edu-info">
+                        <span class="edu-badge">Escopo & Negócios</span>
+                        <h4>O Escopo e a Definição de um Projeto</h4>
+                        <div class="edu-institution">PUCRS | 2025</div>
+                        <p class="edu-desc">Estruturação, delimitação e governança de escopo alinhados aos objetivos estratégicos e expectativas dos stakeholders.</p>
+                    </div>
+                </div>
+
+                <div class="edu-card" data-category="negocios">
+                    <div class="edu-icon"><i class="fas fa-project-diagram"></i></div>
+                    <div class="edu-info">
+                        <span class="edu-badge">Processos & Negócios</span>
+                        <h4>Mapeamento e Análise de Processos</h4>
+                        <div class="edu-institution">PUCRS | 2026</div>
+                        <p class="edu-desc">Modelagem ponta a ponta (BPMN), identificação de gargalos operacionais e redesenho de fluxos com foco em eficiência.</p>
+                    </div>
+                </div>
+
+                <div class="edu-card" data-category="negocios agilidade">
+                    <div class="edu-icon"><i class="fas fa-boxes"></i></div>
+                    <div class="edu-info">
+                        <span class="edu-badge">Product Ownership</span>
+                        <h4>Formação Product Owner (PSPO Scrum.org) & Engenharia de Requisitos</h4>
+                        <div class="edu-institution">TIexames & Alura</div>
+                        <p class="edu-desc">Gestão e priorização de backlog orientada a valor, levantamento, documentação e validação de requisitos de negócio.</p>
+                    </div>
+                </div>
+
+                <!-- BUSINESS AGILITY, AGILIDADE E MÉTRICAS ÁGEIS -->
+                <div class="edu-card" data-category="agilidade">
+                    <div class="edu-icon"><i class="fas fa-rocket"></i></div>
+                    <div class="edu-info">
+                        <span class="edu-badge">Business Agility</span>
+                        <h4>Formação Business Agility & Agilidade Empresarial</h4>
+                        <div class="edu-institution">Alura & PMI LinkedIn</div>
+                        <p class="edu-desc">Expansão do Scrum (Nexus) e agilidade organizacional conectando estratégia, operações, cultura e entrega contínua de valor.</p>
+                    </div>
+                </div>
+
+                <div class="edu-card" data-category="agilidade dados-ia">
+                    <div class="edu-icon"><i class="fas fa-chart-line"></i></div>
+                    <div class="edu-info">
+                        <span class="edu-badge">Métricas & Fluxo</span>
+                        <h4>Métricas Ágeis: Como Medir Resultados em um Ambiente Ágil</h4>
+                        <div class="edu-institution">Alura / Clube da Agilidade & PMI LinkedIn</div>
+                        <p class="edu-desc">Análise de fluxo (Lead Time, Cycle Time, Throughput, CFD), gestão à vista e previsibilidade de entregas baseada em dados.</p>
+                    </div>
+                </div>
+
+                <div class="edu-card" data-category="agilidade negocios">
+                    <div class="edu-icon"><i class="fas fa-random"></i></div>
+                    <div class="edu-info">
+                        <span class="edu-badge">Gestão Híbrida & Agilidade</span>
+                        <h4>Formação Gerente Ágil, Agile Coach & Transição Cascata-Ágil</h4>
+                        <div class="edu-institution">Alura & PMI LinkedIn</div>
+                        <p class="edu-desc">Integração entre modelos tradicionais e ágeis (gestão híbrida), facilitação de times multidisciplinares e maturidade ágil.</p>
+                    </div>
+                </div>
+
+                <!-- LIDERANÇA, NEGOCIAÇÃO E COMUNICAÇÃO -->
+                <div class="edu-card" data-category="lideranca">
+                    <div class="edu-icon"><i class="fas fa-heart"></i></div>
+                    <div class="edu-info">
+                        <span class="edu-badge">Liderança & Cultura</span>
+                        <h4>Liderança Positiva & Management 3.0</h4>
+                        <div class="edu-institution">PUCRS (2026) & Udemy</div>
+                        <p class="edu-desc">Psicologia organizacional positiva (modelo HERO), liderança servidora, segurança psicológica e autogestão de equipes.</p>
+                    </div>
+                </div>
+
+                <div class="edu-card" data-category="lideranca negocios">
+                    <div class="edu-icon"><i class="fas fa-handshake"></i></div>
+                    <div class="edu-info">
+                        <span class="edu-badge">Comunicação & Negociação</span>
+                        <h4>Técnicas de Negociação & Leadership Communication</h4>
+                        <div class="edu-institution">PUCRS (2026) & FIAP</div>
+                        <p class="edu-desc">Comunicação executiva, resolução de conflitos, alinhamento de stakeholders e saúde ambiental organizacional (PUCRS 2026).</p>
+                    </div>
+                </div>
+
+                <!-- DADOS, BI E INTELIGÊNCIA ARTIFICIAL -->
+                <div class="edu-card" data-category="dados-ia negocios">
+                    <div class="edu-icon"><i class="fas fa-brain"></i></div>
+                    <div class="edu-info">
+                        <span class="edu-badge">IA & Inovação</span>
+                        <h4>IA Aplicada Profissionalmente & Design Thinking</h4>
+                        <div class="edu-institution">PUCRS (2026), Escola Conquer & FIAP</div>
+                        <p class="edu-desc">Estratégias de Inteligência Artificial Generativa para produtividade executiva, Data Science (DSA) e inovação centrada no usuário.</p>
+                    </div>
+                </div>
+
+                <div class="edu-card" data-category="dados-ia">
+                    <div class="edu-icon"><i class="fas fa-chart-bar"></i></div>
+                    <div class="edu-info">
+                        <span class="edu-badge">Business Intelligence & Ferramentas</span>
+                        <h4>Power BI Expert & Azure DevOps (Administração e Projetos)</h4>
+                        <div class="edu-institution">Simplifica Treinamentos, LinkedIn & Udemy</div>
+                        <p class="edu-desc">Construção de dashboards gerenciais, gestão à vista, administração de processos e métricas de fluxo em ambientes corporativos.</p>
+                    </div>
+                </div>
             </div>
         </div>
     </section>
@@ -1431,7 +1590,7 @@
                 <div class="footer-col">
                     <h3 class="font-heading">Claudia Rodrigues Pinto</h3>
                     <p>
-                        Project Delivery Manager, Agile Coach e PO dedicada a transformar desafios complexos em entregas organizadas, sustentáveis e orientadas ao valor de negócio.
+                        Gerente de Projetos de TI, Scrum Master (PSM I™) e Product Owner dedicada a transformar desafios complexos em entregas organizadas, sustentáveis e orientadas ao valor de negócio.
                     </p>
                 </div>
 
@@ -1458,6 +1617,7 @@
     </footer>
 
     <script>
+        // Alterna as abas da Jornada Profissional
         function switchJourney(paneId, btnElement) {
             const panes = document.querySelectorAll('.journey-content-pane');
             panes.forEach(pane => pane.classList.remove('active'));
@@ -1474,6 +1634,30 @@
             }
         }
 
+        // Filtra os cards de Formação, Certificações e Cursos
+        function filterCourses(category, btnElement) {
+            const filterBtns = document.querySelectorAll('.edu-filter-btn');
+            filterBtns.forEach(btn => btn.classList.remove('active'));
+            if (btnElement) {
+                btnElement.classList.add('active');
+            }
+
+            const cards = document.querySelectorAll('.edu-card');
+            cards.forEach(card => {
+                if (category === 'all') {
+                    card.classList.remove('hidden-card');
+                } else {
+                    const cardCategories = card.getAttribute('data-category') || '';
+                    if (cardCategories.includes(category)) {
+                        card.classList.remove('hidden-card');
+                    } else {
+                        card.classList.add('hidden-card');
+                    }
+                }
+            });
+        }
+
+        // Copia o e-mail para a área de transferência
         function copyEmail() {
             const emailText = "claudiafariasrodriguespinto@gmail.com";
             const tempInput = document.createElement("input");
@@ -1491,6 +1675,7 @@
             document.body.removeChild(tempInput);
         }
 
+        // Exibe notificação Toast
         function showToast(message) {
             const toast = document.getElementById("toast");
             toast.innerHTML = `<i class="fas fa-check-circle" style="color: var(--mint-bright); margin-right: 6px;"></i> ${message}`;
